@@ -2,20 +2,17 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Performance-optimized global styles */
+/* Premium Dark Theme with Emerald & Electric Blue */
 @layer base {
     :root {
-        --background: 0 0% 100%;
-        --foreground: 0 0% 3.9%;
-        --primary: 217 91% 60%;
-        --primary-foreground: 0 0% 98%;
-        --secondary: 0 0% 96.1%;
-        --secondary-foreground: 0 0% 9%;
-        --muted: 0 0% 96.1%;
-        --muted-foreground: 0 0% 45.1%;
-        --accent: 217 91% 60%;
-        --border: 0 0% 89.8%;
-        --radius: 0.5rem;
+        --background: 0 0% 0%;
+        --foreground: 0 0% 98%;
+        --primary-emerald: 160 84% 39%;
+        --primary-blue: 210 100% 56%;
+        --secondary: 174 72% 56%;
+        --muted: 220 13% 18%;
+        --border: 220 13% 18%;
+        --radius: 1rem;
     }
 }
 
@@ -25,20 +22,97 @@
     }
     
     body {
-        @apply bg-background text-foreground;
+        @apply bg-black text-foreground;
+        font-family: 'Inter', 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
     }
     
-    /* Smooth scrolling with GPU acceleration */
     html {
         scroll-behavior: smooth;
     }
 }
 
-/* Performance-optimized animations */
+/* Glassmorphism Effects */
 @layer utilities {
-    /* Marquee animation with will-change for GPU acceleration */
+    .glass {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .glass-emerald {
+        background: rgba(16, 185, 129, 0.08);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(16, 185, 129, 0.2);
+    }
+    
+    .glass-blue {
+        background: rgba(59, 130, 246, 0.08);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(59, 130, 246, 0.2);
+    }
+
+    /* Neon Glow Effects */
+    .glow-emerald {
+        box-shadow: 0 0 25px rgba(16, 185, 129, 0.4),
+                    0 0 50px rgba(16, 185, 129, 0.2);
+    }
+    
+    .glow-emerald-intense {
+        box-shadow: 0 0 40px rgba(16, 185, 129, 0.6),
+                    0 0 80px rgba(16, 185, 129, 0.4),
+                    0 0 120px rgba(16, 185, 129, 0.2);
+    }
+    
+    .glow-blue {
+        box-shadow: 0 0 25px rgba(59, 130, 246, 0.4),
+                    0 0 50px rgba(59, 130, 246, 0.2);
+    }
+    
+    .glow-blue-intense {
+        box-shadow: 0 0 40px rgba(59, 130, 246, 0.6),
+                    0 0 80px rgba(59, 130, 246, 0.4);
+    }
+    
+    .text-glow-emerald {
+        text-shadow: 0 0 30px rgba(16, 185, 129, 0.6),
+                     0 0 60px rgba(16, 185, 129, 0.4);
+    }
+    
+    .text-glow-blue {
+        text-shadow: 0 0 30px rgba(59, 130, 246, 0.6),
+                     0 0 60px rgba(59, 130, 246, 0.4);
+    }
+
+    /* Premium gradient backgrounds */
+    .bg-gradient-premium {
+        background: linear-gradient(135deg, #000000 0%, #0a0a0a 50%, #111111 100%);
+    }
+    
+    .bg-gradient-emerald {
+        background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+    }
+    
+    .bg-gradient-blue {
+        background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
+    }
+    
+    .bg-gradient-emerald-blue {
+        background: linear-gradient(135deg, #10B981 0%, #3B82F6 50%, #10B981 100%);
+        background-size: 200% 200%;
+        animation: gradient-shift 3s ease infinite;
+    }
+
+    @keyframes gradient-shift {
+        0%, 100% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+    }
+
+    /* Marquee animation */
     @keyframes marquee {
         0% { transform: translateX(0); }
         100% { transform: translateX(-50%); }
@@ -53,7 +127,7 @@
         animation-play-state: paused;
     }
     
-    /* Fade in animation for lazy-loaded content */
+    /* Fade in animation */
     @keyframes fadeIn {
         from { opacity: 0; transform: translateY(20px); }
         to { opacity: 1; transform: translateY(0); }
@@ -63,7 +137,7 @@
         animation: fadeIn 0.6s ease-out forwards;
     }
     
-    /* Hide scrollbar but keep functionality */
+    /* Hide scrollbar */
     .scrollbar-hide {
         -ms-overflow-style: none;
         scrollbar-width: none;
@@ -72,26 +146,35 @@
     .scrollbar-hide::-webkit-scrollbar {
         display: none;
     }
-    
-    /* Gradient overlays for scrollable areas */
-    .gradient-mask-l {
-        mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
-        -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
-    }
 }
 
-/* Video optimization */
-video {
+/* Video & Image optimization */
+video, img {
     display: block;
     max-width: 100%;
     height: auto;
 }
 
-/* Image optimization */
 img {
-    max-width: 100%;
-    height: auto;
-    display: block;
+    content-visibility: auto;
+}
+
+/* Premium scrollbar */
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0a0a0a;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #10B981 0%, #3B82F6 100%);
+    border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #059669 0%, #2563EB 100%);
 }
 
 /* Reduce motion for accessibility */
@@ -106,7 +189,7 @@ img {
     }
 }
 
-/* Loading skeleton styles */
+/* Loading skeleton */
 @keyframes shimmer {
     0% { background-position: -1000px 0; }
     100% { background-position: 1000px 0; }
@@ -114,6 +197,6 @@ img {
 
 .skeleton {
     animation: shimmer 2s infinite linear;
-    background: linear-gradient(to right, #f0f0f0 4%, #e0e0e0 25%, #f0f0f0 36%);
+    background: linear-gradient(to right, #111111 4%, #1a1a1a 25%, #111111 36%);
     background-size: 1000px 100%;
 }

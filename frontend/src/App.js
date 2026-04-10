@@ -2,6 +2,7 @@ import React, { Suspense, lazy } from 'react';
 import '@/App.css';
 
 // Import critical above-the-fold components directly
+import Header from './components/Header';
 import HeroSection from './components/HeroSection';
 import LogoMarquee from './components/LogoMarquee';
 
@@ -23,7 +24,10 @@ const SectionLoader = () => (
 
 function App() {
   return (
-    <div className="App bg-white">
+    <div className="App bg-black">
+      {/* Fixed Header */}
+      <Header />
+      
       {/* Critical content - loaded immediately */}
       <HeroSection />
       <LogoMarquee />

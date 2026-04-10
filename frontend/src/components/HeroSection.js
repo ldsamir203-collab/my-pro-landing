@@ -1,59 +1,84 @@
 import React from 'react';
-import { ArrowRight, Play } from 'lucide-react';
+import { ArrowRight, Sparkles, Play } from 'lucide-react';
 import LazyVideo from './LazyVideo';
 
 const HeroSection = () => {
   return (
-    <section className="relative overflow-hidden bg-white" data-testid="hero-section">
-      <div className="max-w-6xl mx-auto px-4 md:px-6 pt-20 md:pt-32 pb-16 md:pb-24 text-center flex flex-col gap-12 md:gap-20">
-        {/* Badge */}
-        <div className="flex flex-col gap-6 md:gap-8 items-center">
+    <section className="relative overflow-hidden bg-black pt-32" data-testid="hero-section">
+      {/* Animated background gradients */}
+      <div className="absolute inset-0 bg-grid-pattern opacity-30"></div>
+      <div className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-emerald-500/20 rounded-full blur-3xl animate-pulse"></div>
+      <div className="absolute top-1/4 right-1/4 w-[600px] h-[600px] bg-blue-500/20 rounded-full blur-3xl animate-pulse" style={{animationDelay: '1s'}}></div>
+      <div className="absolute bottom-0 left-1/2 w-[600px] h-[600px] bg-teal-500/10 rounded-full blur-3xl animate-pulse" style={{animationDelay: '2s'}}></div>
+      
+      <div className="max-w-7xl mx-auto px-4 md:px-6 py-20 md:py-32 text-center flex flex-col gap-16 md:gap-24 relative z-10">
+        {/* Hero Content */}
+        <div className="flex flex-col gap-8 md:gap-10 items-center">
+          {/* Badge */}
           <a
             href="#new-feature"
-            className="inline-flex items-center w-max gap-2 px-2 py-2 text-sm leading-5 bg-blue-50 rounded-full transition-colors hover:bg-blue-100"
+            className="group inline-flex items-center w-max gap-3 px-4 py-3 glass-emerald rounded-full transition-all hover:glow-emerald cursor-pointer"
             data-testid="hero-badge"
-            aria-label="Learn about new agentic features"
           >
-            <span className="px-2 py-0.5 text-xs leading-4 font-medium text-white bg-blue-600 rounded-full">
+            <Sparkles className="w-5 h-5 text-emerald-400" />
+            <span className="px-3 py-1 text-xs font-bold text-black bg-gradient-emerald rounded-full">
               NEW
             </span>
-            <span className="text-gray-700">Introducing Agentic Automation</span>
-            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            <span className="text-emerald-100 font-semibold">Introducing Agentic Automation</span>
+            <ArrowRight className="w-5 h-5 text-emerald-400 group-hover:translate-x-1 transition-transform" />
           </a>
 
-          {/* Headline */}
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-gray-900 tracking-tight leading-tight max-w-4xl">
-            Transform anything into{' '}
-            <span className="text-blue-600">powerful workflows</span>
+          {/* Main Headline */}
+          <h1 className="text-5xl md:text-7xl lg:text-8xl font-black text-white tracking-tight leading-[1.1] max-w-6xl">
+            Transform your ideas into{' '}
+            <span className="relative inline-block">
+              <span className="bg-gradient-to-r from-emerald-400 via-blue-400 to-emerald-500 bg-clip-text text-transparent text-glow-emerald">
+                powerful
+              </span>
+            </span>
+            {' '}automated workflows
           </h1>
 
-          {/* Subheadline */}
-          <p className="text-lg md:text-2xl text-gray-600 max-w-2xl mx-auto leading-relaxed">
-            Prosperix takes your ideas and turns them into automated workflows with AI
+          {/* Sub-headline */}
+          <p className="text-xl md:text-3xl text-gray-400 max-w-4xl mx-auto leading-relaxed font-medium">
+            The AI-driven engine that turns raw concepts into professional, shareable video messages in seconds.
           </p>
 
-          {/* CTA Button */}
-          <div className="flex flex-col items-center gap-4">
+          {/* CTA Buttons */}
+          <div className="flex flex-col sm:flex-row items-center gap-5 mt-6">
             <a
               href="#get-started"
-              className="inline-flex px-8 py-4 text-base font-semibold text-white bg-blue-600 rounded-full hover:bg-blue-700 transition-all shadow-lg hover:shadow-xl transform hover:scale-105"
-              data-testid="hero-cta"
-              aria-label="Start using Prosperix for free"
+              className="group relative inline-flex items-center gap-3 px-10 py-5 text-xl font-bold text-white bg-gradient-to-r from-emerald-500 to-blue-500 rounded-full transition-all hover:scale-105 glow-emerald-intense overflow-hidden"
+              data-testid="hero-cta-primary"
             >
-              Try for free
+              <span className="relative z-10">Start Your Free Trial</span>
+              <ArrowRight className="w-6 h-6 relative z-10 group-hover:translate-x-1 transition-transform" />
+              <div className="absolute inset-0 bg-gradient-to-r from-blue-500 to-emerald-500 opacity-0 group-hover:opacity-100 transition-opacity"></div>
             </a>
-            <p className="text-sm text-gray-500">No credit card required • 14-day trial</p>
+            
+            <a
+              href="#demo"
+              className="group inline-flex items-center gap-3 px-10 py-5 text-xl font-bold text-white glass rounded-full transition-all hover:glass-emerald"
+              data-testid="hero-cta-secondary"
+            >
+              <Play className="w-5 h-5" />
+              <span>Watch Demo</span>
+            </a>
           </div>
+          
+          <p className="text-sm text-gray-500 font-medium mt-2">
+            No credit card required • 14-day free trial • Cancel anytime
+          </p>
         </div>
 
-        {/* Hero Video */}
+        {/* Hero Video with Glassmorphism */}
         <div className="flex flex-col gap-8 items-center">
-          <div className="w-full max-w-5xl">
-            <div className="relative w-full rounded-2xl overflow-hidden shadow-2xl bg-gray-100 border border-gray-200">
-              <div className="aspect-video relative">
+          <div className="w-full max-w-6xl">
+            <div className="relative w-full rounded-3xl overflow-hidden glass-emerald p-2">
+              <div className="aspect-video relative bg-black rounded-2xl overflow-hidden">
                 <LazyVideo
                   src="https://assets.mixkit.co/videos/preview/mixkit-software-developer-working-on-his-computer-4904-large.mp4"
-                  poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'%3E%3Crect fill='%23f3f4f6' width='1200' height='675'/%3E%3C/svg%3E"
+                  poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'%3E%3Crect fill='%23000000' width='1200' height='675'/%3E%3C/svg%3E"
                   autoPlay
                   loop
                   muted
@@ -61,19 +86,41 @@ const HeroSection = () => {
                   className="w-full h-full"
                   alt="Prosperix product demo"
                 />
+                
+                {/* Video overlay with glassmorphism */}
+                <div className="absolute inset-0 pointer-events-none">
+                  <div className="absolute top-4 left-4 glass px-4 py-2 rounded-lg">
+                    <div className="flex items-center gap-2">
+                      <div className="w-2 h-2 rounded-full bg-red-500 animate-pulse"></div>
+                      <span className="text-xs text-white font-semibold">LIVE DEMO</span>
+                    </div>
+                  </div>
+                </div>
               </div>
-
-              {/* Video Controls Overlay */}
-              <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 inline-flex items-center gap-3 bg-black/70 backdrop-blur-sm rounded-xl px-6 py-3 shadow-lg">
-                <span className="text-sm text-white">Product Demo</span>
-                <div className="w-px h-5 bg-white/30"></div>
-                <button
-                  className="text-white hover:text-blue-400 transition-colors"
-                  aria-label="Play demo video"
-                  data-testid="video-play-button"
-                >
-                  <Play className="w-4 h-4" fill="currentColor" />
-                </button>
+              
+              {/* Glow effect around video */}
+              <div className="absolute inset-0 rounded-3xl glow-emerald pointer-events-none"></div>
+            </div>
+            
+            {/* Stats below video */}
+            <div className="grid grid-cols-3 gap-6 mt-12 max-w-3xl mx-auto">
+              <div className="text-center">
+                <div className="text-4xl md:text-5xl font-black bg-gradient-to-r from-emerald-400 to-blue-400 bg-clip-text text-transparent mb-2">
+                  10x
+                </div>
+                <div className="text-sm md:text-base text-gray-400 font-medium">Faster Workflows</div>
+              </div>
+              <div className="text-center">
+                <div className="text-4xl md:text-5xl font-black bg-gradient-to-r from-blue-400 to-emerald-400 bg-clip-text text-transparent mb-2">
+                  90%
+                </div>
+                <div className="text-sm md:text-base text-gray-400 font-medium">Time Saved</div>
+              </div>
+              <div className="text-center">
+                <div className="text-4xl md:text-5xl font-black bg-gradient-to-r from-emerald-400 to-blue-400 bg-clip-text text-transparent mb-2">
+                  24/7
+                </div>
+                <div className="text-sm md:text-base text-gray-400 font-medium">AI Automation</div>
               </div>
             </div>
           </div>
