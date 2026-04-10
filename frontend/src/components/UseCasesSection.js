@@ -5,61 +5,61 @@ import LazySection from './LazySection';
 const useCases = [
   {
     id: 1,
-    title: 'Prosperix للمبيعات',
-    description: 'أغلق الصفقات بشكل أسرع مع التواصل التلقائي والمتابعات الذكية',
+    title: 'Prosperix for Sales',
+    description: 'Close deals faster with automated outreach and intelligent follow-ups that convert',
     image: 'https://images.unsplash.com/photo-1556761175-b413da4baf72?w=600&q=80',
   },
   {
     id: 2,
-    title: 'Prosperix للمنتجات',
-    description: 'أطلق الميزات بشكل أسرع مع سير عمل مبسط واختبار تلقائي',
+    title: 'Prosperix for Product',
+    description: 'Ship features faster with streamlined workflows and automated testing pipelines',
     image: 'https://images.unsplash.com/photo-1553877522-43269d4ea984?w=600&q=80',
   },
   {
     id: 3,
-    title: 'Prosperix للدعم',
-    description: 'قدم خدمة عملاء استثنائية مع مساعدة مدعومة بالذكاء الاصطناعي',
+    title: 'Prosperix for Support',
+    description: 'Deliver exceptional customer service with AI-powered assistance and smart routing',
     image: 'https://images.unsplash.com/photo-1556742502-ec7c0e9f34b1?w=600&q=80',
   },
   {
     id: 4,
-    title: 'Prosperix للتسويق',
-    description: 'أنشئ حملات تحول مع الأتمتة المستندة إلى البيانات',
+    title: 'Prosperix for Marketing',
+    description: 'Create campaigns that convert with data-driven automation and smart targeting',
     image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&q=80',
   },
   {
     id: 5,
-    title: 'Prosperix للعمليات',
-    description: 'حسّن العمليات وقلل التكاليف مع الأتمتة الذكية',
+    title: 'Prosperix for Operations',
+    description: 'Optimize processes and reduce costs with intelligent automation and insights',
     image: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600&q=80',
   },
   {
     id: 6,
-    title: 'Prosperix للفرق',
-    description: 'تعاون بسلاسة عبر الأقسام والمناطق الزمنية',
+    title: 'Prosperix for Teams',
+    description: 'Collaborate seamlessly across departments and time zones with unified workflows',
     image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600&q=80',
   },
 ];
 
 const UseCasesSection = () => {
   return (
-    <LazySection className="py-20 md:py-32 bg-dark" data-testid="use-cases-section">
-      <div className="max-w-6xl mx-auto px-6">
-        <div className="flex flex-col gap-12">
+    <LazySection className="py-24 md:py-36 bg-black border-y border-white/5" data-testid="use-cases-section">
+      <div className="max-w-7xl mx-auto px-6">
+        <div className="flex flex-col gap-16">
           <div className="text-center">
-            <h2 className="text-3xl md:text-5xl font-bold text-white">
-              Prosperix للجميع
+            <h2 className="text-4xl md:text-6xl lg:text-7xl font-black text-white">
+              Prosperix is for <span className="bg-gradient-to-r from-emerald-400 to-blue-400 bg-clip-text text-transparent">everyone</span>
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
             {useCases.map((useCase) => (
               <div
                 key={useCase.id}
-                className="flex flex-col gap-4 group cursor-pointer"
+                className="flex flex-col gap-5 group cursor-pointer"
                 data-testid={`use-case-${useCase.id}`}
               >
-                <div className="rounded-xl overflow-hidden border border-emerald-500/20 hover:border-emerald-500/50 hover:glow-emerald transition-all duration-300">
+                <div className="rounded-2xl overflow-hidden glass hover:glass-emerald hover:glow-emerald transition-all duration-300">
                   <LazyImage
                     src={useCase.image}
                     alt={useCase.title}
@@ -68,11 +68,11 @@ const UseCasesSection = () => {
                     height={338}
                   />
                 </div>
-                <div className="flex flex-col gap-2 px-2">
-                  <h3 className="text-2xl font-bold text-white group-hover:text-emerald-400 transition-colors">
+                <div className="flex flex-col gap-3 px-2">
+                  <h3 className="text-2xl md:text-3xl font-bold text-white group-hover:text-emerald-400 transition-colors">
                     {useCase.title}
                   </h3>
-                  <p className="text-gray-400 leading-relaxed">{useCase.description}</p>
+                  <p className="text-gray-400 leading-relaxed text-lg">{useCase.description}</p>
                 </div>
               </div>
             ))}
