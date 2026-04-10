@@ -29,9 +29,9 @@ const HeroSection = () => {
             <ArrowRight className="w-5 h-5 text-emerald-400 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
           </a>
 
-          {/* Main Headline */}
+          {/* Main Headline - ONLY H1 on page */}
           <h1 className="text-5xl md:text-7xl lg:text-8xl font-black text-white tracking-tight leading-[1.1] max-w-6xl">
-            Transform your ideas into{' '}
+            Prosperix: Transform your ideas into{' '}
             <span className="relative inline-block">
               <span className="bg-gradient-to-r from-emerald-400 via-blue-400 to-emerald-500 bg-clip-text text-transparent text-glow-emerald">
                 powerful
