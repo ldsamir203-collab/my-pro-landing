@@ -44,26 +44,6 @@ const HeroSection = () => {
             The AI engine that transforms your ideas into professional, shareable video messages in seconds.
           </p>
 
-          {/* Product Hunt Badge */}
-          <a
-            href="https://www.producthunt.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group inline-flex items-center gap-3 px-6 py-3 glass rounded-full transition-all hover:glass-emerald cursor-pointer"
-            aria-label="Featured on Product Hunt"
-          >
-            <div className="w-8 h-8 bg-gradient-to-br from-orange-500 to-red-500 rounded-lg flex items-center justify-center">
-              <svg className="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M13.604 9.128h-3.457V12h3.457c.792 0 1.435-.643 1.435-1.436s-.643-1.436-1.435-1.436zM12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm1.604 13.457h-3.457v3.314H7.99V7.229h5.614c2.023 0 3.664 1.641 3.664 3.664s-1.641 3.564-3.664 3.564z"/>
-              </svg>
-            </div>
-            <div className="flex flex-col items-start">
-              <span className="text-xs text-emerald-400 font-bold uppercase tracking-wide">Featured on</span>
-              <span className="text-white font-bold">Product Hunt</span>
-            </div>
-            <ArrowRight className="w-4 h-4 text-emerald-400 group-hover:translate-x-1 transition-transform opacity-70" aria-hidden="true" />
-          </a>
-
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row items-center gap-5 mt-6">
             <a
@@ -93,35 +73,26 @@ const HeroSection = () => {
           </p>
         </div>
 
-        {/* Hero Image with Glassmorphism - LCP OPTIMIZED */}
+        {/* Hero Background with Pure CSS Gradient - ZERO network requests */}
         <div className="flex flex-col gap-8 items-center">
           <div className="w-full max-w-6xl">
             <div className="relative w-full rounded-3xl overflow-hidden glass-emerald p-2 border border-emerald-500/20">
-              <div className="aspect-video relative bg-black rounded-2xl overflow-hidden">
-                {/* Hero image - LOCAL ASSET optimized to 44KB WebP */}
-                <img
-                  src="/images/hero-velo.webp"
-                  alt="Velo product demonstration showing AI-powered video message automation in action"
-                  width="800"
-                  height="450"
-                  fetchpriority="high"
-                  loading="eager"
-                  decoding="async"
-                  className="w-full h-full object-cover"
-                />
+              <div className="aspect-video relative rounded-2xl overflow-hidden bg-gradient-to-br from-gray-900 via-emerald-900/30 to-blue-900/30">
+                {/* Pure CSS gradient background - instant render */}
+                <div className="absolute inset-0 bg-gradient-to-tr from-emerald-500/10 via-transparent to-blue-500/10"></div>
                 
-                {/* Image overlay with glassmorphism */}
+                {/* Overlay badge */}
                 <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
                   <div className="absolute top-4 left-4 glass px-4 py-2 rounded-lg">
                     <div className="flex items-center gap-2">
-                      <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
+                      <div className="w-2 h-2 rounded-full bg-emerald-500"></div>
                       <span className="text-xs text-white font-semibold">AI-POWERED</span>
                     </div>
                   </div>
                 </div>
               </div>
               
-              {/* Glow effect around image */}
+              {/* Glow effect */}
               <div className="absolute inset-0 rounded-3xl glow-emerald pointer-events-none" aria-hidden="true"></div>
             </div>
             
