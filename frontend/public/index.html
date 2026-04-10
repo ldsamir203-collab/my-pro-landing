@@ -2,93 +2,49 @@
 <html lang="en">
     <head>
         <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=5" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="theme-color" content="#10B981" />
         
-        <!-- CRITICAL SEO - INDEX & FOLLOW -->
-        <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+        <!-- CRITICAL: SEO INDEX ENABLED -->
+        <meta name="robots" content="index, follow" />
         
         <!-- SEO Meta Tags -->
         <title>Prosperix | AI-Powered Automated Video Workflows</title>
         <meta name="description" content="Transform raw concepts into professional, shareable video messages in seconds with Prosperix. The ultimate AI engine for business communication." />
-        <meta name="keywords" content="Prosperix, AI automation, video workflows, automated video messages, business communication, AI engine, workflow automation, video creation" />
-        <meta name="author" content="Prosperix" />
         <link rel="canonical" href="https://prosperix.com/" />
         
         <!-- Open Graph -->
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://prosperix.com/" />
-        <meta property="og:site_name" content="Prosperix" />
         <meta property="og:title" content="Prosperix | AI-Powered Automated Video Workflows" />
-        <meta property="og:description" content="Transform raw concepts into professional, shareable video messages in seconds with Prosperix. The ultimate AI engine for business communication." />
-        <meta property="og:image" content="https://images.unsplash.com/photo-1551434678-e076c223a692?w=1200&q=80&fm=webp" />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
-        <meta property="og:image:alt" content="Prosperix Dashboard Preview" />
-        <meta property="og:locale" content="en_US" />
+        <meta property="og:description" content="Transform raw concepts into professional, shareable video messages in seconds with Prosperix." />
+        <meta property="og:image" content="https://images.unsplash.com/photo-1551434678-e076c223a692?w=1200&q=75&fm=webp" />
         
-        <!-- Twitter -->
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Prosperix | AI-Powered Automated Video Workflows" />
-        <meta name="twitter:description" content="Transform raw concepts into professional, shareable video messages in seconds." />
-        <meta name="twitter:image" content="https://images.unsplash.com/photo-1551434678-e076c223a692?w=1200&q=80&fm=webp" />
-        
-        <!-- CRITICAL: Preconnect to speed up external resources -->
+        <!-- CRITICAL: Preconnect for speed -->
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link rel="preconnect" href="https://images.unsplash.com" />
-        <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
-        <link rel="dns-prefetch" href="https://images.unsplash.com" />
         
-        <!-- CRITICAL: Preload LCP image with WebP format and high priority -->
-        <link rel="preload" as="image" href="https://images.unsplash.com/photo-1551434678-e076c223a692?w=1200&h=675&q=85&fm=webp&fit=crop" fetchpriority="high" imagesrcset="https://images.unsplash.com/photo-1551434678-e076c223a692?w=600&q=85&fm=webp 600w, https://images.unsplash.com/photo-1551434678-e076c223a692?w=1200&q=85&fm=webp 1200w" imagesizes="100vw" />
-        
-        <!-- Preload critical fonts -->
-        <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800;900&display=swap" as="style" />
+        <!-- CRITICAL: Preload LCP image with high priority (compressed WebP under 100KB) -->
+        <link rel="preload" as="image" href="https://images.unsplash.com/photo-1551434678-e076c223a692?w=1200&h=675&q=75&fm=webp&fit=crop&auto=compress" fetchpriority="high" />
         
         <!-- Load fonts with display swap -->
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
         
-        <!-- Inline Critical CSS for instant paint -->
+        <!-- Inline Critical CSS -->
         <style>
             * { box-sizing: border-box; margin: 0; padding: 0; }
             html { scroll-behavior: smooth; }
             body { 
-                font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+                font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
                 background: #000000;
                 color: #ffffff;
                 -webkit-font-smoothing: antialiased;
-                -moz-osx-font-smoothing: grayscale;
                 line-height: 1.5;
             }
             #root { min-height: 100vh; }
-            header { position: fixed; top: 0; left: 0; right: 0; z-index: 50; }
-            .btn-primary {
-                display: inline-flex;
-                align-items: center;
-                padding: 1.25rem 2.5rem;
-                font-size: 1.25rem;
-                font-weight: 700;
-                color: #ffffff;
-                background: linear-gradient(135deg, #10B981 0%, #3B82F6 100%);
-                border-radius: 9999px;
-                text-decoration: none;
-            }
             img, video { display: block; max-width: 100%; height: auto; }
             .aspect-video { aspect-ratio: 16 / 9; }
-            /* Hero section critical styles */
-            .hero-section { 
-                position: relative; 
-                overflow: hidden; 
-                background: #000000; 
-                padding-top: 8rem; 
-                min-height: 100vh; 
-            }
-            h1 { 
-                font-size: clamp(2.5rem, 7vw, 6rem); 
-                font-weight: 900; 
-                line-height: 1.1; 
-            }
+            h1 { font-size: clamp(2.5rem, 7vw, 6rem); font-weight: 900; line-height: 1.1; }
         </style>
         
         <!-- Structured Data -->
@@ -97,32 +53,13 @@
           "@context": "https://schema.org",
           "@type": "SoftwareApplication",
           "name": "Prosperix",
-          "applicationCategory": "BusinessApplication",
-          "offers": {
-            "@type": "Offer",
-            "price": "0",
-            "priceCurrency": "USD"
-          },
-          "description": "Transform raw concepts into professional, shareable video messages in seconds with Prosperix.",
-          "operatingSystem": "Web",
-          "url": "https://prosperix.com"
+          "description": "AI-powered automated video workflows for business communication"
         }
-        </script>
-        
-        <!-- Performance monitoring -->
-        <script>
-            window.addEventListener("error",function(e){
-                if(e.error instanceof DOMException&&e.error.name==="DataCloneError"){
-                    e.stopImmediatePropagation();
-                    e.preventDefault();
-                }
-            },true);
         </script>
     </head>
     <body>
         <noscript>You need to enable JavaScript to run this app.</noscript>
         <div id="root"></div>
-        <!-- Defer all non-critical scripts -->
         <script src="https://assets.emergent.sh/scripts/emergent-main.js" defer></script>
     </body>
 </html>

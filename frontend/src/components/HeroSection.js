@@ -1,6 +1,5 @@
 import React from 'react';
 import { ArrowRight, Sparkles, Play } from 'lucide-react';
-import LazyVideo from './LazyVideo';
 
 const HeroSection = () => {
   return (
@@ -79,16 +78,20 @@ const HeroSection = () => {
           <div className="w-full max-w-6xl">
             <div className="relative w-full rounded-3xl overflow-hidden glass-emerald p-2 border border-emerald-500/20">
               <div className="aspect-video relative bg-black rounded-2xl overflow-hidden">
-                <LazyVideo
+                {/* Hero video - NO LAZY LOADING for LCP */}
+                <video
                   src="https://assets.mixkit.co/videos/preview/mixkit-software-developer-working-on-his-computer-4904-large.mp4"
-                  poster="https://images.unsplash.com/photo-1551434678-e076c223a692?w=1200&h=675&q=85&fm=webp&fit=crop"
+                  poster="https://images.unsplash.com/photo-1551434678-e076c223a692?w=1200&h=675&q=75&fm=webp&fit=crop&auto=compress"
                   autoPlay
                   loop
                   muted
                   playsInline
-                  className="w-full h-full"
-                  alt="Prosperix product demonstration showing AI-powered workflow automation in action"
-                />
+                  preload="auto"
+                  className="w-full h-full object-cover"
+                  aria-label="Prosperix product demonstration showing AI-powered workflow automation in action"
+                >
+                  <source src="https://assets.mixkit.co/videos/preview/mixkit-software-developer-working-on-his-computer-4904-large.mp4" type="video/mp4" />
+                </video>
                 
                 {/* Video overlay with glassmorphism */}
                 <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
