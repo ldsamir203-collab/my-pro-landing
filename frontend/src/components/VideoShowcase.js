@@ -87,7 +87,7 @@ const VideoShowcase = () => {
       <div className="flex flex-col gap-16">
         <div className="text-center flex flex-col gap-6 px-4">
           <h2 className="text-4xl md:text-6xl font-black text-white">
-            Built with Prosperix
+            Built with Velo
           </h2>
           <p className="text-xl md:text-2xl text-gray-400">
             See what industry leaders are creating

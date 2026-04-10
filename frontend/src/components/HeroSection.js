@@ -30,19 +30,39 @@ const HeroSection = () => {
 
           {/* Main Headline - ONLY H1 on page */}
           <h1 className="text-5xl md:text-7xl lg:text-8xl font-black text-white tracking-tight leading-[1.1] max-w-6xl">
-            Prosperix: Transform your ideas into{' '}
+            Share anything as{' '}
             <span className="relative inline-block">
               <span className="bg-gradient-to-r from-emerald-400 via-blue-400 to-emerald-500 bg-clip-text text-transparent text-glow-emerald">
                 powerful
               </span>
             </span>
-            {' '}automated workflows
+            {' '}AI-driven video messages
           </h1>
 
           {/* Sub-headline */}
           <p className="text-xl md:text-3xl text-gray-300 max-w-4xl mx-auto leading-relaxed font-medium">
-            The AI-driven engine that turns raw concepts into professional, shareable video messages in seconds.
+            The AI engine that transforms your ideas into professional, shareable video messages in seconds.
           </p>
+
+          {/* Product Hunt Badge */}
+          <a
+            href="https://www.producthunt.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex items-center gap-3 px-6 py-3 glass rounded-full transition-all hover:glass-emerald cursor-pointer"
+            aria-label="Featured on Product Hunt"
+          >
+            <div className="w-8 h-8 bg-gradient-to-br from-orange-500 to-red-500 rounded-lg flex items-center justify-center">
+              <svg className="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M13.604 9.128h-3.457V12h3.457c.792 0 1.435-.643 1.435-1.436s-.643-1.436-1.435-1.436zM12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm1.604 13.457h-3.457v3.314H7.99V7.229h5.614c2.023 0 3.664 1.641 3.664 3.664s-1.641 3.564-3.664 3.564z"/>
+              </svg>
+            </div>
+            <div className="flex flex-col items-start">
+              <span className="text-xs text-emerald-400 font-bold uppercase tracking-wide">Featured on</span>
+              <span className="text-white font-bold">Product Hunt</span>
+            </div>
+            <ArrowRight className="w-4 h-4 text-emerald-400 group-hover:translate-x-1 transition-transform opacity-70" aria-hidden="true" />
+          </a>
 
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row items-center gap-5 mt-6">
@@ -50,9 +70,9 @@ const HeroSection = () => {
               href="#get-started"
               className="group relative inline-flex items-center gap-3 px-10 py-5 text-xl font-bold text-white bg-gradient-to-r from-emerald-500 to-blue-500 rounded-full transition-all hover:scale-105 glow-emerald-intense overflow-hidden"
               data-testid="hero-cta-primary"
-              aria-label="Start your free 14-day trial of Prosperix"
+              aria-label="Try Velo for free"
             >
-              <span className="relative z-10">Start Your Free Trial</span>
+              <span className="relative z-10">Try for free</span>
               <ArrowRight className="w-6 h-6 relative z-10 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
               <div className="absolute inset-0 bg-gradient-to-r from-blue-500 to-emerald-500 opacity-0 group-hover:opacity-100 transition-opacity" aria-hidden="true"></div>
             </a>
@@ -88,7 +108,7 @@ const HeroSection = () => {
                   playsInline
                   preload="auto"
                   className="w-full h-full object-cover"
-                  aria-label="Prosperix product demonstration showing AI-powered workflow automation in action"
+                  aria-label="Velo product demonstration showing AI-powered video message automation in action"
                 >
                   <source src="https://assets.mixkit.co/videos/preview/mixkit-software-developer-working-on-his-computer-4904-large.mp4" type="video/mp4" />
                 </video>

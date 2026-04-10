@@ -5,37 +5,37 @@ import LazySection from './LazySection';
 const useCases = [
   {
     id: 1,
-    title: 'Prosperix for Sales',
+    title: 'Velo for Sales',
     description: 'Close deals faster with automated outreach and intelligent follow-ups that convert',
     image: 'https://images.unsplash.com/photo-1556761175-b413da4baf72?w=600&q=80',
   },
   {
     id: 2,
-    title: 'Prosperix for Product',
+    title: 'Velo for Product',
     description: 'Ship features faster with streamlined workflows and automated testing pipelines',
     image: 'https://images.unsplash.com/photo-1553877522-43269d4ea984?w=600&q=80',
   },
   {
     id: 3,
-    title: 'Prosperix for Support',
+    title: 'Velo for Support',
     description: 'Deliver exceptional customer service with AI-powered assistance and smart routing',
     image: 'https://images.unsplash.com/photo-1556742502-ec7c0e9f34b1?w=600&q=80',
   },
   {
     id: 4,
-    title: 'Prosperix for Marketing',
+    title: 'Velo for Marketing',
     description: 'Create campaigns that convert with data-driven automation and smart targeting',
     image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&q=80',
   },
   {
     id: 5,
-    title: 'Prosperix for Operations',
+    title: 'Velo for Operations',
     description: 'Optimize processes and reduce costs with intelligent automation and insights',
     image: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600&q=80',
   },
   {
     id: 6,
-    title: 'Prosperix for Teams',
+    title: 'Velo for Teams',
     description: 'Collaborate seamlessly across departments and time zones with unified workflows',
     image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600&q=80',
   },
@@ -48,7 +48,7 @@ const UseCasesSection = () => {
         <div className="flex flex-col gap-16">
           <div className="text-center">
             <h2 className="text-4xl md:text-6xl lg:text-7xl font-black text-white">
-              Prosperix is for <span className="bg-gradient-to-r from-emerald-400 to-blue-400 bg-clip-text text-transparent">everyone</span>
+              Velo is for <span className="bg-gradient-to-r from-emerald-400 to-blue-400 bg-clip-text text-transparent">everyone</span>
             </h2>
           </div>
 

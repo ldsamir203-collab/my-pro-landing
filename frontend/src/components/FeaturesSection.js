@@ -6,11 +6,11 @@ const features = [
   {
     id: 1,
     title: 'AI-Powered Automation',
-    description: 'Prosperix works intelligently in your workspace. It understands your workflows and automates repetitive tasks seamlessly, giving you more time to focus on what matters.',
+    description: 'Velo works intelligently in your workspace. It understands your workflows and automates repetitive tasks seamlessly, giving you more time to focus on what matters.',
     image: 'https://images.unsplash.com/photo-1551434678-e076c223a692?w=800&q=80',
-    imageAlt: 'Prosperix AI-Powered Automation Dashboard showing intelligent workflow management',
+    imageAlt: 'Velo AI-Powered Automation Dashboard showing intelligent workflow management',
     testimonial: {
-      quote: 'I didn\'t have to configure anything manually. Prosperix automated everything while I focused on strategy. It\'s been a game-changer for our team.',
+      quote: 'I didn\'t have to configure anything manually. Velo automated everything while I focused on strategy. It\'s been a game-changer for our team.',
       author: 'Sarah Chen',
       role: 'VP of Operations @TechFlow',
       avatar: 'https://i.pravatar.cc/150?img=5',
@@ -22,7 +22,7 @@ const features = [
     title: 'Smart Analytics Dashboard',
     description: 'Get real-time insights with our intelligent analytics dashboard that presents your data with natural visualizations and actionable metrics. Make data-driven decisions faster.',
     image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80',
-    imageAlt: 'Prosperix Smart Analytics Dashboard with real-time data visualization and metrics',
+    imageAlt: 'Velo Smart Analytics Dashboard with real-time data visualization and metrics',
     reverse: true,
   },
   {
@@ -30,7 +30,7 @@ const features = [
     title: 'One-Click Integration',
     description: 'Connect with your favorite tools instantly. Launch our integration hub to sync your entire workflow across platforms. Over 100+ integrations available.',
     image: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=800&q=80',
-    imageAlt: 'Prosperix Integration Hub showing seamless connections with popular business tools',
+    imageAlt: 'Velo Integration Hub showing seamless connections with popular business tools',
     reverse: false,
   },
 ];

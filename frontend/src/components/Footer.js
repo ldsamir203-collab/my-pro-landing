@@ -18,7 +18,7 @@ const Footer = () => {
                 </svg>
               </div>
               <span className="text-2xl font-bold bg-gradient-to-r from-emerald-400 to-blue-400 bg-clip-text text-transparent">
-                Prosperix
+                Velo
               </span>
             </div>
             <p className="text-gray-400 mb-6 leading-relaxed">
@@ -79,7 +79,7 @@ const Footer = () => {
 
         <div className="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-sm text-gray-500">
-            © {currentYear} Prosperix. All rights reserved.
+            © {currentYear} Velo. All rights reserved.
           </p>
           <div className="flex gap-6 text-sm">
             <a href="#privacy" className="text-gray-500 hover:text-emerald-400 transition-colors">Privacy Policy</a>

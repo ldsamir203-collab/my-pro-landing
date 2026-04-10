@@ -66,13 +66,13 @@ const ComparisonSection = () => {
             {/* Divider */}
             <div className="hidden md:block absolute left-1/2 top-20 bottom-20 w-px bg-gradient-to-b from-transparent via-emerald-500/40 to-transparent"></div>
 
-            {/* With Prosperix */}
+            {/* With Velo */}
             <div className="flex flex-col gap-8">
               <div className="flex items-center gap-4">
                 <div className="w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center border-2 border-emerald-500/60 glow-emerald">
                   <Check className="text-emerald-400 font-bold w-6 h-6" />
                 </div>
-                <h3 className="text-2xl md:text-3xl font-bold text-white">Using Prosperix</h3>
+                <h3 className="text-2xl md:text-3xl font-bold text-white">Using Velo</h3>
               </div>
               
               <div className="flex flex-col gap-5">

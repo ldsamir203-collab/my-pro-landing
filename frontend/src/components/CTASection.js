@@ -20,7 +20,7 @@ const CTASection = () => {
             </h2>
             
             <p className="text-xl md:text-2xl text-gray-300 max-w-3xl leading-relaxed">
-              Join thousands of teams already using Prosperix to automate their work and achieve 10x productivity.
+              Join thousands of teams already using Velo to automate their work and achieve 10x productivity.
             </p>
             
             <div className="flex flex-col sm:flex-row gap-5 items-center mt-6">

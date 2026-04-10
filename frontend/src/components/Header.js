@@ -24,8 +24,8 @@ const Header = () => {
       <nav className="max-w-7xl mx-auto px-4 md:px-6" role="navigation" aria-label="Main navigation">
         <div className="flex items-center justify-between">
           {/* Logo */}
-          <a href="#home" className="flex items-center gap-3 group" aria-label="Prosperix Home">
-            <div className="relative w-10 h-10 rounded-xl bg-gradient-emerald-blue p-2 glow-emerald group-hover:glow-emerald-intense transition-all" role="img" aria-label="Prosperix Logo">
+          <a href="#home" className="flex items-center gap-3 group" aria-label="Velo Home">
+            <div className="relative w-10 h-10 rounded-xl bg-gradient-emerald-blue p-2 glow-emerald group-hover:glow-emerald-intense transition-all" role="img" aria-label="Velo Logo">
               <svg viewBox="0 0 24 24" fill="none" className="w-full h-full" aria-hidden="true">
                 <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="white" opacity="0.9" />
                 <path d="M2 17L12 22L22 17" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -33,7 +33,7 @@ const Header = () => {
               </svg>
             </div>
             <span className="text-2xl font-bold bg-gradient-to-r from-emerald-400 to-blue-400 bg-clip-text text-transparent">
-              Prosperix
+              Velo
             </span>
           </a>
 
@@ -42,7 +42,7 @@ const Header = () => {
             <li role="none"><a href="#features" className="text-gray-300 hover:text-emerald-400 transition-colors font-medium" role="menuitem" aria-label="View Features">Features</a></li>
             <li role="none"><a href="#solutions" className="text-gray-300 hover:text-emerald-400 transition-colors font-medium" role="menuitem" aria-label="View Solutions">Solutions</a></li>
             <li role="none"><a href="#pricing" className="text-gray-300 hover:text-emerald-400 transition-colors font-medium" role="menuitem" aria-label="View Pricing">Pricing</a></li>
-            <li role="none"><a href="#about" className="text-gray-300 hover:text-emerald-400 transition-colors font-medium" role="menuitem" aria-label="About Prosperix">About</a></li>
+            <li role="none"><a href="#about" className="text-gray-300 hover:text-emerald-400 transition-colors font-medium" role="menuitem" aria-label="About Velo">About</a></li>
           </ul>
 
           {/* CTA Buttons */}
@@ -50,7 +50,7 @@ const Header = () => {
             <a href="#login" className="px-6 py-2.5 text-white hover:text-emerald-400 transition-colors font-semibold" aria-label="Sign in to your account">
               Sign In
             </a>
-            <a href="#get-started" className="px-6 py-2.5 rounded-full bg-gradient-emerald text-white font-semibold hover:scale-105 transition-all glow-emerald" aria-label="Get started with Prosperix free trial">
+            <a href="#get-started" className="px-6 py-2.5 rounded-full bg-gradient-emerald text-white font-semibold hover:scale-105 transition-all glow-emerald" aria-label="Try Velo for free">
               Get Started
             </a>
           </div>
