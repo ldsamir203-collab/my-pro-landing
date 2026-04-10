@@ -98,12 +98,12 @@ const HeroSection = () => {
           <div className="w-full max-w-6xl">
             <div className="relative w-full rounded-3xl overflow-hidden glass-emerald p-2 border border-emerald-500/20">
               <div className="aspect-video relative bg-black rounded-2xl overflow-hidden">
-                {/* Hero image - HIGHLY OPTIMIZED for LCP <2.5s */}
+                {/* Hero image - LOCAL ASSET optimized to 44KB WebP */}
                 <img
-                  src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=1200&h=675&q=60&fm=webp&fit=crop&auto=compress,format"
+                  src="/images/hero-velo.webp"
                   alt="Velo product demonstration showing AI-powered video message automation in action"
-                  width="1200"
-                  height="675"
+                  width="800"
+                  height="450"
                   fetchpriority="high"
                   loading="eager"
                   decoding="async"

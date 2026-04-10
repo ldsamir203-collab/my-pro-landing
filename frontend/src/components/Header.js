@@ -25,14 +25,15 @@ const Header = () => {
         <div className="flex items-center justify-between">
           {/* Logo */}
           <a href="#home" className="flex items-center gap-3 group" aria-label="Velo Home">
-            <div className="relative w-10 h-10 rounded-xl bg-gradient-emerald-blue p-2 glow-emerald group-hover:glow-emerald-intense transition-all" role="img" aria-label="Velo Logo">
-              <svg viewBox="0 0 24 24" fill="none" className="w-full h-full" aria-hidden="true">
+            <div className="relative w-10 h-10 rounded-xl bg-gradient-emerald-blue p-2 glow-emerald group-hover:glow-emerald-intense transition-all" role="img" aria-label="Velo Logo - AI Video Automation Platform">
+              <svg viewBox="0 0 24 24" fill="none" className="w-full h-full" aria-hidden="true" role="img">
+                <title>Velo Logo</title>
                 <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="white" opacity="0.9" />
                 <path d="M2 17L12 22L22 17" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                 <path d="M2 12L12 17L22 12" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </div>
-            <span className="text-2xl font-bold bg-gradient-to-r from-emerald-400 to-blue-400 bg-clip-text text-transparent">
+            <span className="text-2xl font-bold bg-gradient-to-r from-emerald-400 to-blue-400 bg-clip-text text-transparent" aria-label="Velo">
               Velo
             </span>
           </a>
