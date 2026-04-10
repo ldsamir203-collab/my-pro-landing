@@ -81,7 +81,7 @@ const HeroSection = () => {
               <div className="aspect-video relative bg-black rounded-2xl overflow-hidden">
                 <LazyVideo
                   src="https://assets.mixkit.co/videos/preview/mixkit-software-developer-working-on-his-computer-4904-large.mp4"
-                  poster="https://images.unsplash.com/photo-1551434678-e076c223a692?w=1200&q=80"
+                  poster="https://images.unsplash.com/photo-1551434678-e076c223a692?w=1200&h=675&q=85&fm=webp&fit=crop"
                   autoPlay
                   loop
                   muted
