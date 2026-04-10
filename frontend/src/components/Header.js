@@ -19,36 +19,17 @@ const Header = () => {
         isScrolled ? 'glass py-4' : 'bg-transparent py-6'
       }`}
       data-testid="header"
+      role="banner"
     >
-      <div className="max-w-7xl mx-auto px-4 md:px-6">
+      <nav className="max-w-7xl mx-auto px-4 md:px-6" role="navigation" aria-label="Main navigation">
         <div className="flex items-center justify-between">
           {/* Logo */}
-          <a href="#home" className="flex items-center gap-3 group">
-            <div className="relative w-10 h-10 rounded-xl bg-gradient-emerald-blue p-2 glow-emerald group-hover:glow-emerald-intense transition-all">
-              <svg viewBox="0 0 24 24" fill="none" className="w-full h-full">
-                <path
-                  d="M12 2L2 7L12 12L22 7L12 2Z"
-                  stroke="white"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  fill="white"
-                  opacity="0.9"
-                />
-                <path
-                  d="M2 17L12 22L22 17"
-                  stroke="white"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-                <path
-                  d="M2 12L12 17L22 12"
-                  stroke="white"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
+          <a href="#home" className="flex items-center gap-3 group" aria-label="Prosperix Home">
+            <div className="relative w-10 h-10 rounded-xl bg-gradient-emerald-blue p-2 glow-emerald group-hover:glow-emerald-intense transition-all" role="img" aria-label="Prosperix Logo">
+              <svg viewBox="0 0 24 24" fill="none" className="w-full h-full" aria-hidden="true">
+                <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="white" opacity="0.9" />
+                <path d="M2 17L12 22L22 17" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M2 12L12 17L22 12" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </div>
             <span className="text-2xl font-bold bg-gradient-to-r from-emerald-400 to-blue-400 bg-clip-text text-transparent">
@@ -57,33 +38,19 @@ const Header = () => {
           </a>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-8">
-            <a href="#features" className="text-gray-300 hover:text-emerald-400 transition-colors font-medium">
-              Features
-            </a>
-            <a href="#solutions" className="text-gray-300 hover:text-emerald-400 transition-colors font-medium">
-              Solutions
-            </a>
-            <a href="#pricing" className="text-gray-300 hover:text-emerald-400 transition-colors font-medium">
-              Pricing
-            </a>
-            <a href="#about" className="text-gray-300 hover:text-emerald-400 transition-colors font-medium">
-              About
-            </a>
-          </nav>
+          <ul className="hidden md:flex items-center gap-8" role="menubar">
+            <li role="none"><a href="#features" className="text-gray-300 hover:text-emerald-400 transition-colors font-medium" role="menuitem" aria-label="View Features">Features</a></li>
+            <li role="none"><a href="#solutions" className="text-gray-300 hover:text-emerald-400 transition-colors font-medium" role="menuitem" aria-label="View Solutions">Solutions</a></li>
+            <li role="none"><a href="#pricing" className="text-gray-300 hover:text-emerald-400 transition-colors font-medium" role="menuitem" aria-label="View Pricing">Pricing</a></li>
+            <li role="none"><a href="#about" className="text-gray-300 hover:text-emerald-400 transition-colors font-medium" role="menuitem" aria-label="About Prosperix">About</a></li>
+          </ul>
 
           {/* CTA Buttons */}
           <div className="hidden md:flex items-center gap-4">
-            <a
-              href="#login"
-              className="px-6 py-2.5 text-white hover:text-emerald-400 transition-colors font-semibold"
-            >
+            <a href="#login" className="px-6 py-2.5 text-white hover:text-emerald-400 transition-colors font-semibold" aria-label="Sign in to your account">
               Sign In
             </a>
-            <a
-              href="#get-started"
-              className="px-6 py-2.5 rounded-full bg-gradient-emerald text-white font-semibold hover:scale-105 transition-all glow-emerald"
-            >
+            <a href="#get-started" className="px-6 py-2.5 rounded-full bg-gradient-emerald text-white font-semibold hover:scale-105 transition-all glow-emerald" aria-label="Get started with Prosperix free trial">
               Get Started
             </a>
           </div>
@@ -92,40 +59,30 @@ const Header = () => {
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             className="md:hidden p-2 text-white"
-            aria-label="Toggle menu"
+            aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={isMobileMenuOpen}
+            aria-controls="mobile-menu"
           >
-            {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            {isMobileMenuOpen ? <X className="w-6 h-6" aria-hidden="true" /> : <Menu className="w-6 h-6" aria-hidden="true" />}
           </button>
         </div>
 
         {/* Mobile Menu */}
         {isMobileMenuOpen && (
-          <div className="md:hidden mt-4 py-4 glass rounded-2xl">
+          <div id="mobile-menu" className="md:hidden mt-4 py-4 glass rounded-2xl" role="menu">
             <nav className="flex flex-col gap-4 px-4">
-              <a href="#features" className="text-gray-300 hover:text-emerald-400 transition-colors font-medium py-2">
-                Features
-              </a>
-              <a href="#solutions" className="text-gray-300 hover:text-emerald-400 transition-colors font-medium py-2">
-                Solutions
-              </a>
-              <a href="#pricing" className="text-gray-300 hover:text-emerald-400 transition-colors font-medium py-2">
-                Pricing
-              </a>
-              <a href="#about" className="text-gray-300 hover:text-emerald-400 transition-colors font-medium py-2">
-                About
-              </a>
+              <a href="#features" className="text-gray-300 hover:text-emerald-400 transition-colors font-medium py-2" role="menuitem">Features</a>
+              <a href="#solutions" className="text-gray-300 hover:text-emerald-400 transition-colors font-medium py-2" role="menuitem">Solutions</a>
+              <a href="#pricing" className="text-gray-300 hover:text-emerald-400 transition-colors font-medium py-2" role="menuitem">Pricing</a>
+              <a href="#about" className="text-gray-300 hover:text-emerald-400 transition-colors font-medium py-2" role="menuitem">About</a>
               <div className="flex flex-col gap-3 pt-4 border-t border-white/10">
-                <a href="#login" className="px-6 py-2.5 text-center text-white hover:text-emerald-400 transition-colors font-semibold">
-                  Sign In
-                </a>
-                <a href="#get-started" className="px-6 py-2.5 rounded-full bg-gradient-emerald text-white text-center font-semibold">
-                  Get Started
-                </a>
+                <a href="#login" className="px-6 py-2.5 text-center text-white hover:text-emerald-400 transition-colors font-semibold" aria-label="Sign in to your account">Sign In</a>
+                <a href="#get-started" className="px-6 py-2.5 rounded-full bg-gradient-emerald text-white text-center font-semibold" aria-label="Get started with free trial">Get Started</a>
               </div>
             </nav>
           </div>
         )}
-      </div>
+      </nav>
     </header>
   );
 };

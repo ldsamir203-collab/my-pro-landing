@@ -4,12 +4,12 @@ import LazyVideo from './LazyVideo';
 
 const HeroSection = () => {
   return (
-    <section className="relative overflow-hidden bg-black pt-32" data-testid="hero-section">
+    <section className="relative overflow-hidden bg-black pt-32" data-testid="hero-section" role="main">
       {/* Animated background gradients */}
-      <div className="absolute inset-0 bg-grid-pattern opacity-30"></div>
-      <div className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-emerald-500/20 rounded-full blur-3xl animate-pulse"></div>
-      <div className="absolute top-1/4 right-1/4 w-[600px] h-[600px] bg-blue-500/20 rounded-full blur-3xl animate-pulse" style={{animationDelay: '1s'}}></div>
-      <div className="absolute bottom-0 left-1/2 w-[600px] h-[600px] bg-teal-500/10 rounded-full blur-3xl animate-pulse" style={{animationDelay: '2s'}}></div>
+      <div className="absolute inset-0 bg-grid-pattern opacity-30" aria-hidden="true"></div>
+      <div className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-emerald-500/20 rounded-full blur-3xl animate-pulse" aria-hidden="true"></div>
+      <div className="absolute top-1/4 right-1/4 w-[600px] h-[600px] bg-blue-500/20 rounded-full blur-3xl animate-pulse" style={{animationDelay: '1s'}} aria-hidden="true"></div>
+      <div className="absolute bottom-0 left-1/2 w-[600px] h-[600px] bg-teal-500/10 rounded-full blur-3xl animate-pulse" style={{animationDelay: '2s'}} aria-hidden="true"></div>
       
       <div className="max-w-7xl mx-auto px-4 md:px-6 py-20 md:py-32 text-center flex flex-col gap-16 md:gap-24 relative z-10">
         {/* Hero Content */}
@@ -19,13 +19,14 @@ const HeroSection = () => {
             href="#new-feature"
             className="group inline-flex items-center w-max gap-3 px-4 py-3 glass-emerald rounded-full transition-all hover:glow-emerald cursor-pointer"
             data-testid="hero-badge"
+            aria-label="Learn about our new Agentic Automation feature"
           >
-            <Sparkles className="w-5 h-5 text-emerald-400" />
+            <Sparkles className="w-5 h-5 text-emerald-400" aria-hidden="true" />
             <span className="px-3 py-1 text-xs font-bold text-black bg-gradient-emerald rounded-full">
               NEW
             </span>
             <span className="text-emerald-100 font-semibold">Introducing Agentic Automation</span>
-            <ArrowRight className="w-5 h-5 text-emerald-400 group-hover:translate-x-1 transition-transform" />
+            <ArrowRight className="w-5 h-5 text-emerald-400 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
           </a>
 
           {/* Main Headline */}
@@ -40,7 +41,7 @@ const HeroSection = () => {
           </h1>
 
           {/* Sub-headline */}
-          <p className="text-xl md:text-3xl text-gray-400 max-w-4xl mx-auto leading-relaxed font-medium">
+          <p className="text-xl md:text-3xl text-gray-300 max-w-4xl mx-auto leading-relaxed font-medium">
             The AI-driven engine that turns raw concepts into professional, shareable video messages in seconds.
           </p>
 
@@ -50,23 +51,25 @@ const HeroSection = () => {
               href="#get-started"
               className="group relative inline-flex items-center gap-3 px-10 py-5 text-xl font-bold text-white bg-gradient-to-r from-emerald-500 to-blue-500 rounded-full transition-all hover:scale-105 glow-emerald-intense overflow-hidden"
               data-testid="hero-cta-primary"
+              aria-label="Start your free 14-day trial of Prosperix"
             >
               <span className="relative z-10">Start Your Free Trial</span>
-              <ArrowRight className="w-6 h-6 relative z-10 group-hover:translate-x-1 transition-transform" />
-              <div className="absolute inset-0 bg-gradient-to-r from-blue-500 to-emerald-500 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+              <ArrowRight className="w-6 h-6 relative z-10 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+              <div className="absolute inset-0 bg-gradient-to-r from-blue-500 to-emerald-500 opacity-0 group-hover:opacity-100 transition-opacity" aria-hidden="true"></div>
             </a>
             
             <a
               href="#demo"
               className="group inline-flex items-center gap-3 px-10 py-5 text-xl font-bold text-white glass rounded-full transition-all hover:glass-emerald"
               data-testid="hero-cta-secondary"
+              aria-label="Watch product demo video"
             >
-              <Play className="w-5 h-5" />
+              <Play className="w-5 h-5" aria-hidden="true" />
               <span>Watch Demo</span>
             </a>
           </div>
           
-          <p className="text-sm text-gray-500 font-medium mt-2">
+          <p className="text-sm text-gray-400 font-medium mt-2">
             No credit card required • 14-day free trial • Cancel anytime
           </p>
         </div>
@@ -84,11 +87,11 @@ const HeroSection = () => {
                   muted
                   playsInline
                   className="w-full h-full"
-                  alt="Prosperix product demo"
+                  alt="Prosperix product demonstration showing AI-powered workflow automation in action"
                 />
                 
                 {/* Video overlay with glassmorphism */}
-                <div className="absolute inset-0 pointer-events-none">
+                <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
                   <div className="absolute top-4 left-4 glass px-4 py-2 rounded-lg">
                     <div className="flex items-center gap-2">
                       <div className="w-2 h-2 rounded-full bg-red-500 animate-pulse"></div>
@@ -99,28 +102,28 @@ const HeroSection = () => {
               </div>
               
               {/* Glow effect around video */}
-              <div className="absolute inset-0 rounded-3xl glow-emerald pointer-events-none"></div>
+              <div className="absolute inset-0 rounded-3xl glow-emerald pointer-events-none" aria-hidden="true"></div>
             </div>
             
             {/* Stats below video */}
-            <div className="grid grid-cols-3 gap-6 mt-12 max-w-3xl mx-auto">
-              <div className="text-center">
-                <div className="text-4xl md:text-5xl font-black bg-gradient-to-r from-emerald-400 to-blue-400 bg-clip-text text-transparent mb-2">
+            <div className="grid grid-cols-3 gap-6 mt-12 max-w-3xl mx-auto" role="list" aria-label="Key performance metrics">
+              <div className="text-center" role="listitem">
+                <div className="text-4xl md:text-5xl font-black bg-gradient-to-r from-emerald-400 to-blue-400 bg-clip-text text-transparent mb-2" aria-label="10 times faster">
                   10x
                 </div>
-                <div className="text-sm md:text-base text-gray-400 font-medium">Faster Workflows</div>
+                <div className="text-sm md:text-base text-gray-300 font-medium">Faster Workflows</div>
               </div>
-              <div className="text-center">
-                <div className="text-4xl md:text-5xl font-black bg-gradient-to-r from-blue-400 to-emerald-400 bg-clip-text text-transparent mb-2">
+              <div className="text-center" role="listitem">
+                <div className="text-4xl md:text-5xl font-black bg-gradient-to-r from-blue-400 to-emerald-400 bg-clip-text text-transparent mb-2" aria-label="90 percent">
                   90%
                 </div>
-                <div className="text-sm md:text-base text-gray-400 font-medium">Time Saved</div>
+                <div className="text-sm md:text-base text-gray-300 font-medium">Time Saved</div>
               </div>
-              <div className="text-center">
-                <div className="text-4xl md:text-5xl font-black bg-gradient-to-r from-emerald-400 to-blue-400 bg-clip-text text-transparent mb-2">
+              <div className="text-center" role="listitem">
+                <div className="text-4xl md:text-5xl font-black bg-gradient-to-r from-emerald-400 to-blue-400 bg-clip-text text-transparent mb-2" aria-label="24/7 availability">
                   24/7
                 </div>
-                <div className="text-sm md:text-base text-gray-400 font-medium">AI Automation</div>
+                <div className="text-sm md:text-base text-gray-300 font-medium">AI Automation</div>
               </div>
             </div>
           </div>
