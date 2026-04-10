@@ -1,16 +1,45 @@
-import React, { useRef } from 'react';
-import LazyImage from './LazyImage';
+import React from 'react';
 
 const companies = [
-  { name: 'TechVenture', logo: 'https://via.placeholder.com/160x60/10B981/FFFFFF?text=TechVenture' },
-  { name: 'DataStream', logo: 'https://via.placeholder.com/160x60/3B82F6/FFFFFF?text=DataStream' },
-  { name: 'CloudNine', logo: 'https://via.placeholder.com/160x60/10B981/FFFFFF?text=CloudNine' },
-  { name: 'AICore', logo: 'https://via.placeholder.com/160x60/3B82F6/FFFFFF?text=AICore' },
-  { name: 'NextGen', logo: 'https://via.placeholder.com/160x60/10B981/FFFFFF?text=NextGen' },
-  { name: 'InnoLabs', logo: 'https://via.placeholder.com/160x60/3B82F6/FFFFFF?text=InnoLabs' },
-  { name: 'FlowTech', logo: 'https://via.placeholder.com/160x60/10B981/FFFFFF?text=FlowTech' },
-  { name: 'AutoSync', logo: 'https://via.placeholder.com/160x60/3B82F6/FFFFFF?text=AutoSync' },
+  { name: 'TechVenture', color: '#10B981', initials: 'TV' },
+  { name: 'DataStream', color: '#3B82F6', initials: 'DS' },
+  { name: 'CloudNine', color: '#10B981', initials: 'CN' },
+  { name: 'AICore', color: '#3B82F6', initials: 'AI' },
+  { name: 'NextGen', color: '#10B981', initials: 'NG' },
+  { name: 'InnoLabs', color: '#3B82F6', initials: 'IL' },
+  { name: 'FlowTech', color: '#10B981', initials: 'FT' },
+  { name: 'AutoSync', color: '#3B82F6', initials: 'AS' },
 ];
+
+const CompanyLogoCard = ({ name, color, initials }) => (
+  <div className="inline-flex items-center justify-center w-56 h-32 rounded-2xl glass shrink-0 hover:glass-emerald hover:glow-emerald transition-all duration-300 group">
+    <div className="flex flex-col items-center gap-3">
+      <svg viewBox="0 0 80 80" className="w-16 h-16" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id={`logo-grad-${initials}`} x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style={{ stopColor: color, stopOpacity: 1 }} />
+            <stop offset="100%" style={{ stopColor: color === '#10B981' ? '#14B8A6' : '#2563EB', stopOpacity: 1 }} />
+          </linearGradient>
+        </defs>
+        <rect width="80" height="80" rx="16" fill={`url(#logo-grad-${initials})`} opacity="0.2" />
+        <rect x="8" y="8" width="64" height="64" rx="12" fill={`url(#logo-grad-${initials})`} />
+        <text
+          x="50%"
+          y="50%"
+          dominantBaseline="middle"
+          textAnchor="middle"
+          fill="white"
+          fontSize="24"
+          fontWeight="bold"
+          fontFamily="Inter, sans-serif"
+        >
+          {initials}
+        </text>
+      </svg>
+      <span className="text-gray-400 group-hover:text-emerald-400 transition-colors font-semibold">{name}</span>
+    </div>
+  </div>
+);
 
 const LogoMarquee = () => {
   return (
@@ -29,19 +58,12 @@ const LogoMarquee = () => {
         <div className="flex overflow-hidden">
           <div className="flex animate-marquee gap-8">
             {[...companies, ...companies].map((company, index) => (
-              <div
+              <CompanyLogoCard
                 key={`${company.name}-${index}`}
-                className="inline-flex items-center justify-center w-56 h-32 rounded-2xl glass shrink-0 hover:glass-emerald hover:glow-emerald transition-all duration-300"
-                data-testid={`logo-card-${index}`}
-              >
-                <LazyImage
-                  src={company.logo}
-                  alt={`${company.name} logo`}
-                  className="w-auto h-12 max-w-40 object-contain opacity-70 hover:opacity-100 transition-opacity"
-                  width={160}
-                  height={48}
-                />
-              </div>
+                name={company.name}
+                color={company.color}
+                initials={company.initials}
+              />
             ))}
           </div>
         </div>

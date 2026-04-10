@@ -9,23 +9,50 @@ const showcaseItems = [
     title: 'Project Management',
     company: 'TaskFlow',
     video: 'https://assets.mixkit.co/videos/preview/mixkit-a-girl-working-on-her-laptop-4119-large.mp4',
-    logo: 'https://via.placeholder.com/48/10B981/FFFFFF?text=TF',
+    logoColor: '#10B981',
+    logoInitials: 'TF',
   },
   {
     id: 2,
     title: 'Sales Automation',
     company: 'SalesPro',
     video: 'https://assets.mixkit.co/videos/preview/mixkit-people-working-in-an-office-4894-large.mp4',
-    logo: 'https://via.placeholder.com/48/3B82F6/FFFFFF?text=SP',
+    logoColor: '#3B82F6',
+    logoInitials: 'SP',
   },
   {
     id: 3,
     title: 'Data Analytics',
     company: 'DataInsight',
     video: 'https://assets.mixkit.co/videos/preview/mixkit-software-developer-working-on-his-computer-4904-large.mp4',
-    logo: 'https://via.placeholder.com/48/10B981/FFFFFF?text=DI',
+    logoColor: '#10B981',
+    logoInitials: 'DI',
   },
 ];
+
+const CompanyLogo = ({ initials, color }) => (
+  <svg viewBox="0 0 48 48" className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id={`grad-${initials}`} x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" style={{ stopColor: color, stopOpacity: 1 }} />
+        <stop offset="100%" style={{ stopColor: color === '#10B981' ? '#14B8A6' : '#2563EB', stopOpacity: 1 }} />
+      </linearGradient>
+    </defs>
+    <rect width="48" height="48" rx="12" fill={`url(#grad-${initials})`} />
+    <text
+      x="50%"
+      y="50%"
+      dominantBaseline="middle"
+      textAnchor="middle"
+      fill="white"
+      fontSize="18"
+      fontWeight="bold"
+      fontFamily="Inter, sans-serif"
+    >
+      {initials}
+    </text>
+  </svg>
+);
 
 const VideoShowcase = () => {
   const scrollRef = useRef(null);
@@ -103,8 +130,8 @@ const VideoShowcase = () => {
                 </div>
 
                 <div className="flex items-center gap-4 px-2">
-                  <div className="w-12 h-12 rounded-xl glass flex items-center justify-center">
-                    <img src={item.logo} alt={`${item.company} logo`} className="w-full h-full object-cover rounded-xl" />
+                  <div className="w-12 h-12 rounded-xl glass-emerald glow-emerald p-1.5 flex items-center justify-center shrink-0">
+                    <CompanyLogo initials={item.logoInitials} color={item.logoColor} />
                   </div>
                   <div className="flex flex-col">
                     <span className="font-bold text-lg text-white">{item.company}</span>
@@ -123,7 +150,9 @@ const VideoShowcase = () => {
                 <LazyVideo src={item.video} loop muted playsInline alt={item.title} />
               </div>
               <div className="flex items-center gap-3">
-                <img src={item.logo} alt={`${item.company} logo`} className="w-10 h-10 rounded-lg" />
+                <div className="w-10 h-10 rounded-lg glass-emerald p-1 shrink-0">
+                  <CompanyLogo initials={item.logoInitials} color={item.logoColor} />
+                </div>
                 <div>
                   <div className="font-bold text-white">{item.company}</div>
                   <div className="text-sm text-gray-400">{item.title}</div>
