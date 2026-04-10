@@ -74,11 +74,11 @@ const HeroSection = () => {
         {/* Hero Video with Glassmorphism */}
         <div className="flex flex-col gap-8 items-center">
           <div className="w-full max-w-6xl">
-            <div className="relative w-full rounded-3xl overflow-hidden glass-emerald p-2">
+            <div className="relative w-full rounded-3xl overflow-hidden glass-emerald p-2 border border-emerald-500/20">
               <div className="aspect-video relative bg-black rounded-2xl overflow-hidden">
                 <LazyVideo
                   src="https://assets.mixkit.co/videos/preview/mixkit-software-developer-working-on-his-computer-4904-large.mp4"
-                  poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'%3E%3Crect fill='%23000000' width='1200' height='675'/%3E%3C/svg%3E"
+                  poster="https://images.unsplash.com/photo-1551434678-e076c223a692?w=1200&q=80"
                   autoPlay
                   loop
                   muted

@@ -9,6 +9,7 @@ const showcaseItems = [
     title: 'Project Management',
     company: 'TaskFlow',
     video: 'https://assets.mixkit.co/videos/preview/mixkit-a-girl-working-on-her-laptop-4119-large.mp4',
+    poster: 'https://images.unsplash.com/photo-1557804506-669a67965ba0?w=800&q=80',
     logoColor: '#10B981',
     logoInitials: 'TF',
   },
@@ -17,6 +18,7 @@ const showcaseItems = [
     title: 'Sales Automation',
     company: 'SalesPro',
     video: 'https://assets.mixkit.co/videos/preview/mixkit-people-working-in-an-office-4894-large.mp4',
+    poster: 'https://images.unsplash.com/photo-1553877522-43269d4ea984?w=800&q=80',
     logoColor: '#3B82F6',
     logoInitials: 'SP',
   },
@@ -25,6 +27,7 @@ const showcaseItems = [
     title: 'Data Analytics',
     company: 'DataInsight',
     video: 'https://assets.mixkit.co/videos/preview/mixkit-software-developer-working-on-his-computer-4904-large.mp4',
+    poster: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80',
     logoColor: '#10B981',
     logoInitials: 'DI',
   },
@@ -117,10 +120,19 @@ const VideoShowcase = () => {
           <div ref={scrollRef} onScroll={checkScrollButtons} className="flex gap-8 overflow-x-auto scrollbar-hide px-24">
             {showcaseItems.map((item) => (
               <div key={item.id} className="flex flex-col shrink-0 gap-5 w-[540px]">
-                <div className="relative w-full aspect-video overflow-hidden bg-black group rounded-2xl glass-emerald">
-                  <LazyVideo src={item.video} loop muted playsInline className="w-full h-full" alt={item.title} />
+                <div className="relative w-full aspect-video overflow-hidden bg-black group rounded-2xl glass-emerald border border-emerald-500/20">
+                  <LazyVideo 
+                    src={item.video}
+                    poster={item.poster}
+                    loop 
+                    muted 
+                    playsInline
+                    autoPlay
+                    className="w-full h-full" 
+                    alt={item.title}
+                  />
                   <button 
-                    className="absolute inset-0 flex items-center justify-center bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity"
+                    className="absolute inset-0 flex items-center justify-center bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity"
                     aria-label={`Play ${item.title} video`}
                   >
                     <div className="w-16 h-16 rounded-full bg-gradient-emerald glow-emerald-intense flex items-center justify-center hover:scale-110 transition-transform">
@@ -146,8 +158,16 @@ const VideoShowcase = () => {
         <div className="flex md:hidden flex-col gap-6 px-4">
           {showcaseItems.map((item) => (
             <div key={item.id} className="flex flex-col gap-4">
-              <div className="relative w-full aspect-video overflow-hidden bg-black rounded-xl glass-emerald">
-                <LazyVideo src={item.video} loop muted playsInline alt={item.title} />
+              <div className="relative w-full aspect-video overflow-hidden bg-black rounded-xl glass-emerald border border-emerald-500/20">
+                <LazyVideo 
+                  src={item.video}
+                  poster={item.poster}
+                  loop 
+                  muted 
+                  playsInline
+                  autoPlay
+                  alt={item.title}
+                />
               </div>
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-lg glass-emerald p-1 shrink-0">
