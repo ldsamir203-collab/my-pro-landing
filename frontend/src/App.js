@@ -1,52 +1,61 @@
-import { useEffect } from "react";
-import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
+import React, { Suspense, lazy } from 'react';
+import '@/App.css';
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
+// Import critical above-the-fold components directly
+import HeroSection from './components/HeroSection';
+import LogoMarquee from './components/LogoMarquee';
 
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
+// Lazy load below-the-fold components for code splitting
+const VideoShowcase = lazy(() => import('./components/VideoShowcase'));
+const FeaturesSection = lazy(() => import('./components/FeaturesSection'));
+const ComparisonSection = lazy(() => import('./components/ComparisonSection'));
+const FeatureGrid = lazy(() => import('./components/FeatureGrid'));
+const UseCasesSection = lazy(() => import('./components/UseCasesSection'));
+const CTASection = lazy(() => import('./components/CTASection'));
+const Footer = lazy(() => import('./components/Footer'));
 
-  useEffect(() => {
-    helloWorldApi();
-  }, []);
-
-  return (
-    <div>
-      <header className="App-header">
-        <a
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
-    </div>
-  );
-};
+// Loading fallback component
+const SectionLoader = () => (
+  <div className="w-full py-20 flex items-center justify-center">
+    <div className="w-12 h-12 border-4 border-blue-600 border-t-transparent rounded-full animate-spin"></div>
+  </div>
+);
 
 function App() {
   return (
-    <div className="App">
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
+    <div className="App bg-white">
+      {/* Critical content - loaded immediately */}
+      <HeroSection />
+      <LogoMarquee />
+      
+      {/* Below-the-fold content - lazy loaded */}
+      <Suspense fallback={<SectionLoader />}>
+        <VideoShowcase />
+      </Suspense>
+      
+      <Suspense fallback={<SectionLoader />}>
+        <FeaturesSection />
+      </Suspense>
+      
+      <Suspense fallback={<SectionLoader />}>
+        <ComparisonSection />
+      </Suspense>
+      
+      <Suspense fallback={<SectionLoader />}>
+        <FeatureGrid />
+      </Suspense>
+      
+      <Suspense fallback={<SectionLoader />}>
+        <UseCasesSection />
+      </Suspense>
+      
+      <Suspense fallback={<SectionLoader />}>
+        <CTASection />
+      </Suspense>
+      
+      <Suspense fallback={<SectionLoader />}>
+        <Footer />
+      </Suspense>
     </div>
   );
 }
