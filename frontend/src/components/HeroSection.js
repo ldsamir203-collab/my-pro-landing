@@ -93,38 +93,35 @@ const HeroSection = () => {
           </p>
         </div>
 
-        {/* Hero Video with Glassmorphism */}
+        {/* Hero Image with Glassmorphism - LCP OPTIMIZED */}
         <div className="flex flex-col gap-8 items-center">
           <div className="w-full max-w-6xl">
             <div className="relative w-full rounded-3xl overflow-hidden glass-emerald p-2 border border-emerald-500/20">
               <div className="aspect-video relative bg-black rounded-2xl overflow-hidden">
-                {/* Hero video - NO LAZY LOADING for LCP */}
-                <video
-                  src="https://assets.mixkit.co/videos/preview/mixkit-software-developer-working-on-his-computer-4904-large.mp4"
-                  poster="https://images.unsplash.com/photo-1551434678-e076c223a692?w=1200&h=675&q=75&fm=webp&fit=crop&auto=compress"
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  preload="auto"
+                {/* Hero image - HIGHLY OPTIMIZED for LCP <2.5s */}
+                <img
+                  src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=1200&h=675&q=60&fm=webp&fit=crop&auto=compress,format"
+                  alt="Velo product demonstration showing AI-powered video message automation in action"
+                  width="1200"
+                  height="675"
+                  fetchpriority="high"
+                  loading="eager"
+                  decoding="async"
                   className="w-full h-full object-cover"
-                  aria-label="Velo product demonstration showing AI-powered video message automation in action"
-                >
-                  <source src="https://assets.mixkit.co/videos/preview/mixkit-software-developer-working-on-his-computer-4904-large.mp4" type="video/mp4" />
-                </video>
+                />
                 
-                {/* Video overlay with glassmorphism */}
+                {/* Image overlay with glassmorphism */}
                 <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
                   <div className="absolute top-4 left-4 glass px-4 py-2 rounded-lg">
                     <div className="flex items-center gap-2">
-                      <div className="w-2 h-2 rounded-full bg-red-500 animate-pulse"></div>
-                      <span className="text-xs text-white font-semibold">LIVE DEMO</span>
+                      <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
+                      <span className="text-xs text-white font-semibold">AI-POWERED</span>
                     </div>
                   </div>
                 </div>
               </div>
               
-              {/* Glow effect around video */}
+              {/* Glow effect around image */}
               <div className="absolute inset-0 rounded-3xl glow-emerald pointer-events-none" aria-hidden="true"></div>
             </div>
             
